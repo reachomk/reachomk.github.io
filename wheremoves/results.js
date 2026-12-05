@@ -8,7 +8,7 @@ function node(tag, attrs = {}) {
 }
 
 export async function initEfficiency(root, data, uniqueIds) {
-  const response = await fetch('assets/figures/efficiency.svg');
+  const response = await fetch('assets/figures/efficiency.svg?v=20261205-wheremoves');
   if (!response.ok) throw new Error('Could not load the original performance figure');
   const svg = new DOMParser().parseFromString(await response.text(), 'image/svg+xml').documentElement;
   uniqueIds(svg, 'performance-');

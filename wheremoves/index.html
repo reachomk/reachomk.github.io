@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#ffffff">
   <title>WhereMoves: Anticipating Where Motion Will Occur</title>
   <link rel="stylesheet" href="style.css?v=20261124-query-steps">
-  <script type="module" src="app.js?v=20261126-pixels"></script>
+  <script type="module" src="app.js?v=20261205-wheremoves"></script>
 </head>
 <body>
   <a class="skip-link" href="#idea">Skip to article</a>
@@ -98,10 +98,10 @@
         <p>We learn to accurately predict the pixel location via bipartite matching and a regression loss. In addition, we learn to accurately predict motion features via a contrastive InfoNCE loss that pulls together embeddings from the same motion group while pulling apart from other groups.</p>
         <p>Note that our training uses future tracks for supervision, while inference uses <strong>only the current image</strong>.</p>
         <p id="groups">Explore successful policy rollouts below. At each prediction step, the selected pixels appear on the left and their motion groups on the right. Matching colors connect a pixel to its group. Hover or tap to highlight the connection, and change the number of selected pixels with the slider. Rollout progress steps through the predictions, which occur every 16 actions. Changing the pixel count keeps the recorded rollout fixed.</p>
-        <figure class="interactive" id="group-demo" aria-label="Selected pixels and predicted motion groups">
+        <figure class="interactive" id="group-demo" data-default-scene="CloseDrawer-demo_1360-c1" aria-label="Selected pixels and predicted motion groups">
 
           <div class="interactive-heading"><div class="demo-selectors"><label>Scene <select class="robocasa-scene" aria-label="Motion groups scene"></select></label><label>Camera <select class="camera-select" aria-label="Motion groups camera"><option value="1">Right</option><option value="0">Left</option><option value="2">Wrist</option></select></label></div></div>
-          <p class="scene-caption"><strong>Action description:</strong> <span class="action-description">Turn the sink spout.</span></p>
+          <p class="scene-caption"><strong>Action description:</strong> <span class="action-description">Close the right drawer.</span></p>
           <div class="panel-pair"><div><h4>Selected pixels <span class="k-label">4</span></h4><div class="scene-view points-view"></div></div><div><h4>Motion groups <span class="groups-label">4 + background</span></h4><div class="scene-view groups-view"></div></div></div>
           <div class="control-block"><label for="group-k">Number of selected pixels <output for="group-k">4</output></label><input id="group-k" type="range" min="0" max="6" value="0" step="1" aria-valuetext="4 selected pixels"><div class="range-ticks"><button data-k="4">4</button><button data-k="8">8</button><button data-k="16">16</button><button data-k="32">32</button><button data-k="64">64</button><button data-k="128">128</button><button data-k="256">256</button></div></div>
           <div class="interaction-tools"><label>Highlight <select class="group-select" aria-label="Highlight motion group"><option value="-1">All groups</option></select></label><button class="clear-highlight">Clear highlight</button></div>
@@ -117,10 +117,10 @@
         <p>To upsample the representative motions to every pixel, we simply assign each pixel its corresponding representative pixel’s displacement trajectory.</p>
         <p>Because the predicted motion groups enable us to map predicted trajectories to pixels with similar future motion, we can decouple the number of trajectories we need to generate from the number of trajectories the policy is conditioned on. For example, we can generate just four distinct trajectories and expand them to 256 policy inputs using a nearest-neighbor upsample.</p>
         <p id="upsampling">The top slider chooses how many trajectories to generate; the bottom slider chooses how many pixels share those predictions. Press <strong>Play</strong> to watch them move.</p>
-        <figure class="interactive" id="upsample-demo" aria-label="Generated and expanded trajectories">
+        <figure class="interactive" id="upsample-demo" data-default-scene="drawer" aria-label="Generated and expanded trajectories">
 
           <div class="interactive-heading"><div class="demo-selectors"><label>Scene <select class="robocasa-scene" aria-label="Upsampling scene"></select></label><label>Camera <select class="camera-select" aria-label="Upsampling camera"><option value="1">Right</option><option value="0">Left</option><option value="2">Wrist</option></select></label></div></div>
-          <p class="scene-caption">Pick the hot dog from the counter and place it in the cabinet.</p><div class="panel-pair"><div><h4>Generated trajectories <span class="k-label">4</span></h4><div class="scene-view sparse-view"></div></div><div><h4>Expanded trajectories <span class="n-label">256</span></h4><div class="scene-view dense-view"></div></div></div>
+          <p class="scene-caption">Close the right drawer.</p><div class="panel-pair"><div><h4>Generated trajectories <span class="k-label">4</span></h4><div class="scene-view sparse-view"></div></div><div><h4>Expanded trajectories <span class="n-label">256</span></h4><div class="scene-view dense-view"></div></div></div>
           <div class="control-block"><label for="upsample-k">Number of selected pixels, <var>K</var> <output for="upsample-k">4</output></label><input id="upsample-k" type="range" min="0" max="6" value="0" step="1" aria-valuetext="4 selected pixels"><div class="range-ticks"><button data-k="4">4</button><button data-k="8">8</button><button data-k="16">16</button><button data-k="32">32</button><button data-k="64">64</button><button data-k="128">128</button><button data-k="256">256</button></div></div>
           <div class="control-block"><label for="upsample-n">Number of pixels to upsample to, <var>N</var> <output for="upsample-n">256</output></label><input id="upsample-n" type="range" min="4" max="256" step="1" value="256"><div class="range-endpoints"><span class="n-min">4</span><span>256</span></div></div>
           <div class="playback"><button class="play-toggle" aria-label="Play predicted trajectories">Play</button><label for="time">Future frame</label><input id="time" type="range" min="0" max="32" value="32" step="1"><output for="time">32 / 32</output></div>

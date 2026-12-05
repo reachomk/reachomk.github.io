@@ -1,5 +1,5 @@
 import { groupColor, upsample } from './motion.js?v=20261124-background';
-import { initEfficiency } from './results.js?v=20261126-pixels';
+import { initEfficiency } from './results.js?v=20261205-wheremoves';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -348,7 +348,9 @@ for (const [root, manifest, render] of [
 ]) {
   loadJSON(manifest).then(scenes => {
     sceneLists.set(root, scenes);
-    $('.robocasa-scene', root).replaceChildren(...scenes.map(scene => new Option(scene.name, scene.id)));
+    const select = $('.robocasa-scene', root);
+    select.replaceChildren(...scenes.map(scene => new Option(scene.name, scene.id)));
+    if (scenes.some(scene => scene.id === root.dataset.defaultScene)) select.value = root.dataset.defaultScene;
     configureScene(root);
     render();
   }).catch(error => showError(root, error));
