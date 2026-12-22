@@ -64,7 +64,6 @@
     </div>
 
     <section id="idea" aria-labelledby="idea-title">
-      <!-- Paper: Introduction and Figure 2. Short connective sentences establish the pipeline and motivate the two prediction tasks. -->
       <h2 id="idea-title">Motivation</h2>
       <p>World-action models (WAMs) are only useful for robots if they anticipate informative changes in the scene. Many world models do this by generating future video frames. Forecasting future motion as point trajectories is emerging as a promising alternative to video prediction, as it provides correspondences for free and does not require generating appearance.</p>
       <p>These models select pixels, anticipate their future motion, and condition a robot policy on the predicted trajectories. However, we observe that the usefulness of these anticipated trajectories depends not only on how accurately we predict their motion, but also on <strong>which pixels we choose to anticipate motion for</strong>.</p>
@@ -83,14 +82,12 @@
       </figure>
 
       <section class="method-step" id="localization" aria-labelledby="localization-title">
-        <!-- Paper: Introduction, Abstract, and Sections 3 / 3.3. -->
         <h3 id="localization-title">Learning where distinct motion occurs</h3>
         <p>We formulate this as jointly <strong>localizing pixels representing distinct and informative future motions</strong> and <strong>grouping pixels with redundant future motion</strong>. Our model takes the first frame and <var>K</var> as input and jointly predicts <var>K</var> representative pixels and a per-pixel motion-group assignment.</p>
         <p>We predict <var>K</var> + 1 motion groups, where the additional motion group represents “background” pixels with static or irrelevant motion. We then forecast motion for only the <var>K</var> representative pixels.</p>
       </section>
 
       <section class="method-step" id="training" aria-labelledby="training-title">
-        <!-- Paper: Introduction, Figure 3, and Sections 3.2 / 3.3. Training explains how representative pixels and motion groups are learned. -->
         <h3 id="training-title">Future motion provides the supervision</h3>
         <p>How can the model learn to select these pixels and predict their motion groups from a single image? To train our model, we leverage future motion as supervision for selecting and grouping pixels in the present.</p>
         <p>First, we filter out static or uninformative trajectories (corresponding to our additional motion group). Then, for a given <var>K</var>, we cluster the remaining trajectories into <var>K</var> groups by their displacement over time. Each cluster provides us with a representative pixel (its center’s pixel location) and the motion group (the pixel locations of other trajectories in the cluster, and which representative pixel they correspond to).</p>
@@ -111,7 +108,6 @@
       </section>
 
       <section class="method-step" id="motion-reuse" aria-labelledby="motion-reuse-title">
-        <!-- Paper: Introduction and Section 3.3. The first sentence connects selection to motion reuse. -->
         <h3 id="motion-reuse-title">Motion groups let us reuse predictions</h3>
         <p>Selecting representative pixels also gives us a way to avoid predicting redundant motion. In some settings, we may only have the computational budget to predict <var>K</var> distinct trajectories, while a downstream task, e.g., a robot policy, requires <var>N</var> &gt; <var>K</var> point trajectories.</p>
         <p>To upsample the representative motions to every pixel, we simply assign each pixel its corresponding representative pixel’s displacement trajectory.</p>
@@ -130,7 +126,6 @@
     </section>
 
     <section id="results" aria-labelledby="results-title">
-      <!-- Paper: Section 4.2, Figure 5, and Table 4. A connecting sentence introduces the control experiment. -->
       <h2 id="results-title">Results</h2>
       <p>We next test whether these trajectories help the robot complete its task. Our learned trajectory selection substantially outperforms baselines in success rate, efficiency, or both. With eight generated trajectories per camera, <strong>WhereMoves achieves 54.3% success</strong>, compared with 1.2% for grid selection at the same pixel count.</p>
       <p>We report success rate over 50 rollouts for each of the 24 RoboCasa tasks. We also report GFLOPs and inference time for generation and selection on an NVIDIA RTX 3090.</p>
