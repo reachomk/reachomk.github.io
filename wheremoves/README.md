@@ -1,6 +1,7 @@
 # WhereMoves
 
-Static research project page at https://reachomk.github.io/wheremoves/.
+[Project page](https://reachomk.github.io/wheremoves/) · [Paper on arXiv](https://arxiv.org/abs/2612.36837)
+
 No build step or server inference is required.
 
 ## Preview and verify
@@ -45,7 +46,5 @@ recordings in the RoboCasa repository's flow-rollout environment;
 These source tools require that repository's datasets, checkpoints, and simulator
 assets. Neither runs the action policy during export.
 
-The arXiv link remains marked “soon” until its final URL is available.
-Update the BibTeX entry when publication details are confirmed.
 Typography is inspired by JtT, and the narrative organization by Cues.
 The Latin Modern font attribution and license are in `assets/fonts/`.
